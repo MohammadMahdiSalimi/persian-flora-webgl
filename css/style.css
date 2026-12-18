@@ -1,0 +1,189 @@
+:root {
+    --accent: #f27424;
+    --accent-soft: rgba(242, 116, 36, 0.22);
+    --bg-core: #0d1016;
+    --bg-edge: #020305;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    height: 100%;
+    background: var(--bg-edge);
+    background-image: radial-gradient(circle at 50% 44%, var(--bg-core) 0%, #050609 50%, #010204 100%);
+    overflow: hidden;
+    font-family: "Vazirmatn", Tahoma, -apple-system, "Segoe UI", sans-serif;
+    user-select: none;
+    touch-action: none;
+    color: #fff;
+  }
+  canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: grab;
+  }
+  canvas:active { cursor: grabbing; }
+
+  #vignette {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    background:
+      radial-gradient(ellipse 72% 62% at 50% 46%, transparent 46%, rgba(0, 0, 0, 0.62) 100%),
+      radial-gradient(circle at 50% 46%, var(--accent-soft) 0%, transparent 50%);
+    opacity: 0.34;
+    transition: background 1.0s ease;
+  }
+
+  #badge {
+    position: fixed;
+    top: calc(16px + env(safe-area-inset-top, 0px));
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    text-align: center;
+    pointer-events: none;
+    white-space: nowrap;
+    padding: 8px 24px 10px;
+    border-radius: 999px;
+    background: rgba(9, 10, 14, 0.54);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    transition: opacity 0.34s ease, transform 0.34s ease, border-color 0.7s ease;
+    line-height: 1.42;
+  }
+  #badge b {
+    display: block;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: rgba(255, 255, 255, 0.96);
+    text-shadow: 0 1px 14px var(--accent-soft);
+  }
+  #badge i {
+    display: block;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    color: rgba(255, 255, 255, 0.62);
+    direction: ltr;
+  }
+  #badge .sub {
+    display: block;
+    margin-top: 2px;
+    font-size: 9.5px;
+    letter-spacing: 0.06em;
+    color: rgba(255, 255, 255, 0.36);
+  }
+
+  #controls {
+    position: fixed;
+    top: calc(18px + env(safe-area-inset-top, 0px));
+    left: 18px;
+    z-index: 10;
+    display: flex;
+    gap: 6px;
+    direction: ltr;
+  }
+  .ctrl-btn {
+    appearance: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    background: rgba(11, 12, 17, 0.56);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: rgba(255, 255, 255, 0.68);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    transition: all 0.22s ease;
+  }
+  .ctrl-btn:hover {
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.34);
+    background: rgba(255, 255, 255, 0.10);
+  }
+  .ctrl-btn svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+  #ui {
+    position: fixed;
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    direction: rtl;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    padding: 5px 8px;
+    max-width: calc(100vw - 20px);
+    overflow-x: auto;
+    scrollbar-width: none;
+    background: rgba(9, 10, 15, 0.70);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    border-radius: 999px;
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+  #ui::-webkit-scrollbar { display: none; }
+
+  .pill {
+    appearance: none;
+    border: 1px solid transparent;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.64);
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 500;
+    padding: 5px 10.5px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.26s ease;
+  }
+  .pill:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.08);
+  }
+  .pill.active {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.12);
+    border-color: var(--accent);
+    box-shadow: 0 0 18px var(--accent-soft), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  }
+
+  #hint {
+    position: fixed;
+    bottom: calc(60px + env(safe-area-inset-bottom, 0px));
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 8;
+    font-size: 10px;
+    letter-spacing: 0.03em;
+    color: rgba(255, 255, 255, 0.28);
+    pointer-events: none;
+    white-space: nowrap;
+    transition: opacity 0.9s ease;
+  }
+
+  @media (max-width: 720px) {
+    #badge { padding: 6px 16px 7px; }
+    #badge b { font-size: 14.5px; }
+    #badge i { font-size: 10px; }
+    #badge .sub { display: none; }
+    .pill { font-size: 11.5px; padding: 5px 11px; }
+    #controls { top: auto; bottom: calc(62px + env(safe-area-inset-bottom, 0px)); left: 12px; }
+    #hint { display: none; }
+  }

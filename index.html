@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>گل‌های ایرانی · Persian Flora WebGL</title>
+<meta name="description" content="Interactive zero-dependency WebGL botanical art gallery showcasing twelve native Iranian flowers rendered as luminous glowing points and delicate lines.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="گل‌های ایرانی · Persian Flora WebGL">
+<meta property="og:description" content="Twelve native Iranian flowers rendered in real-time WebGL using parametric botanical surfaces, glowing point sprites, and custom shaders.">
+<meta name="theme-color" content="#020305">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23090b10'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23f27424' opacity='0.9'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23fff3d6'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="vignette"></div>
+<div id="badge"><b>لاله واژگون</b><i>Fritillaria imperialis</i><span class="sub">دامنه‌های زاگرس و غرب ایران</span></div>
+<div id="controls" aria-label="کنترل‌های نمایش">
+  <button class="ctrl-btn" id="btn-pause" title="توقف / ادامه (Space)" aria-label="توقف یا ادامه">
+    <svg viewBox="0 0 24 24" id="icon-pause"><line x1="9" y1="5" x2="9" y2="19"/><line x1="15" y1="5" x2="15" y2="19"/></svg>
+  </button>
+  <button class="ctrl-btn" id="btn-reset" title="بازنشانی نما (R)" aria-label="بازنشانی نما">
+    <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></svg>
+  </button>
+  <button class="ctrl-btn" id="btn-shot" title="ذخیره تصویر PNG (S)" aria-label="ذخیره تصویر">
+    <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+  </button>
+</div>
+<div id="hint">بکشید برای چرخش · اسکرول برای بزرگنمایی · کلیدهای جهت‌نما، ۱–۹، ۰، -، = یا S برای ذخیره عکس</div>
+<canvas id="gl"></canvas>
+<nav id="ui" aria-label="گل‌های ایرانی">
+  <button class="pill active" data-flower="frit">لاله واژگون</button>
+  <button class="pill" data-flower="lilium">سوسن چلچراغ</button>
+  <button class="pill" data-flower="damask">گل محمدی</button>
+  <button class="pill" data-flower="tulip">لاله ایرانی</button>
+  <button class="pill" data-flower="iris">زنبق ایرانی</button>
+  <button class="pill" data-flower="jasmine">یاس سفید</button>
+  <button class="pill" data-flower="narcissus">نرگس</button>
+  <button class="pill" data-flower="lotus">نیلوفر آبی</button>
+  <button class="pill" data-flower="saffron">گل زعفران</button>
+  <button class="pill" data-flower="pomegranate">گلنار</button>
+  <button class="pill" data-flower="dogrose">نسترن وحشی</button>
+  <button class="pill" data-flower="poppy">شقایق وحشی</button>
+</nav>
+<script defer src="js/app.js"></script>
+</body>
+</html>
