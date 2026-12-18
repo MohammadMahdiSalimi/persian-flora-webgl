@@ -2,8 +2,7 @@
 
 گالری تعاملی ۱۲ گل بومی ایران با WebGL.
 
-**[مشاهده دموی زنده](https://mohammadmahdi-web.github.io/persian-flora-webgl/)**
-
+**[مشاهده دموی زنده](https://mohammadmahdisalimi.github.io/persian-flora-webgl/)**
 ## گل‌ها
 
 | # | نام فارسی | نام علمی | خاستگاه | کلید |
